@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3eadb">
+<title>34 FRIENDS — Our Last 34 Days</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">GOOD FRIENDS · GOOD MEMORIES ♡</div>
+<div style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(230px,.85fr);gap:22px;align-items:center">
+ <div>
+  <div style="font-size:13px;letter-spacing:.18em;font-weight:900;text-align:center;margin-top:12px">♛　A CLASSROOM MEMORY PROJECT　♛</div>
+  <h1>34 FRIENDS 302</h1><p>Our Last 34 Days · 34 คน · 34 วัน · 1 ความทรงจำ</p>
+  <div class="hero-meta"><span class="pill">CLASS MEMORY BOOK</span><span class="pill">ADMIN CHECK-IN</span><span class="pill">CLASS OF ______</span></div>
+ </div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;transform:rotate(1deg)">
+  <div style="background:#f4dfbd;padding:9px 9px 18px;box-shadow:0 5px 12px #4b281b55;transform:rotate(-5deg)">
+   <div style="height:125px;background:linear-gradient(145deg,#9a795a,#4f3b2c);display:grid;place-items:center;color:#f7e4c4;text-align:center;font-size:14px">📷<br>CLASS PHOTO</div>
+   <div style="font-style:italic;text-align:center;padding-top:8px;font-size:13px">34 Friends 302 ♡</div>
+  </div>
+  <div style="background:#f4dfbd;padding:9px 9px 18px;box-shadow:0 5px 12px #4b281b55;transform:rotate(5deg);margin-top:26px">
+   <div style="height:125px;background:linear-gradient(145deg,#6b503c,#b18a61);display:grid;place-items:center;color:#f7e4c4;text-align:center;font-size:34px">📸</div>
+   <div style="font-style:italic;text-align:center;padding-top:8px;font-size:13px">Memories ♡</div>
+  </div>
+ </div>
+</div>
+</div></header>
+<main>
+<section class="stats">
+ <div class="stat"><strong id="sPeople">34</strong><span>สมาชิกทั้งหมด</span></div>
+ <div class="stat"><strong id="sDays">0 / 34</strong><span>วันที่บันทึกแล้ว</span></div>
+ <div class="stat"><strong id="sChecks">0 / 1156</strong><span>เช็คชื่อสะสม</span></div>
+</section>
+<div class="progress"><i id="progress"></i></div>
+<nav class="tabs">
+<button class="active" data-tab="today">เช็คชื่อรายวัน</button>
+<button data-tab="members">สมาชิก 34 คน</button>
+<button data-tab="calendar">ปฏิทิน 34 วัน</button>
+<button data-tab="album">อัลบั้มวันจบ</button>
+<button data-tab="settings">ตั้งค่า</button>
+</nav>
+<section id="today" class="tabview">
+ <div class="panel">
+  <h2>เช็คชื่อประจำวัน</h2><p class="sub">เลือกวันที่ แล้วแอดมินถ่ายรูปให้เพื่อนแต่ละคนเพื่อบันทึกการเข้าเรียน</p>
+  <div class="row"><label for="daySelect">วันที่</label><select id="daySelect"></select><span id="dayStatus" class="pill">ยังไม่บันทึก</span></div>
+ </div>
+ <div class="panel">
+  <div class="capture-layout">
+   <div>
+    <div class="field"><label for="personSelect">เลือกสมาชิก</label><select id="personSelect"></select></div>
+    <div class="field"><label for="photoInput">ถ่ายรูป / เลือกรูปจากเครื่อง</label><input id="photoInput" type="file" accept="image/*" capture="user"></div>
+    <div class="field"><label for="noteInput">บันทึกเพิ่มเติม (ไม่บังคับ)</label><input id="noteInput" placeholder="เช่น มาสาย / กิจกรรมพิเศษ"></div>
+    <div class="row"><button id="saveCheck">บันทึกเช็คชื่อ</button><button class="secondary" id="clearPhoto">ล้างรูป</button></div>
+    <p class="sub" id="selectedStatus">เลือกชื่อและรูปเพื่อเริ่มเช็คชื่อ</p>
+   </div>
+   <div><img id="preview" class="photo-preview" alt="ตัวอย่างรูป" src=""><div id="previewEmpty" class="photo-preview empty">รูปตัวอย่างจะแสดงตรงนี้</div></div>
+  </div>
+ </div>
+ <div class="panel"><h2>รายชื่อวันนี้</h2><p class="sub">สถานะจะเปลี่ยนเมื่อแอดมินบันทึกรูปให้สมาชิก</p><div id="todayRoster" class="roster"></div></div>
+</section>
+<section id="members" class="tabview hidden">
+ <div class="panel"><h2>สมาชิกทั้ง 34 คน</h2><p class="sub">แก้ไขชื่อสมาชิกได้ในหน้านี้ ข้อมูลจะถูกบันทึกในอุปกรณ์นี้</p><div class="row"><input id="newName" placeholder="ชื่อเพื่อน"><button id="addName">เพิ่ม / บันทึกชื่อ</button><button class="secondary" id="resetNames">คืนชื่อเริ่มต้น</button></div></div>
+ <div class="panel"><div id="memberRoster" class="roster"></div></div>
+</section>
+<section id="calendar" class="tabview hidden">
+ <div class="panel"><h2>ปฏิทิน 34 วัน</h2><p class="sub">เลือกวันเพื่อเปิดหน้าบันทึกเช็คชื่อของวันนั้น</p><div id="dayGrid" class="day-grid"></div></div>
+</section>
+<section id="album" class="tabview hidden">
+ <div class="panel"><h2>Our Graduation Album</h2><p class="sub">รวมภาพความทรงจำจากทุกวันที่เช็คชื่อ</p><div class="notice">อัลบั้มนี้รวมรูปที่บันทึกไว้ในอุปกรณ์นี้ สามารถดาวน์โหลดภาพแต่ละรูปได้จากเมนูคลิกขวาหรือกดค้างที่รูป</div><div id="albumGrid" class="gallery" style="margin-top:14px"></div></div>
+</section>
+<section id="settings" class="tabview hidden">
+ <div class="panel"><h2>ตั้งค่าเว็บไซต์</h2><p class="sub">จัดการชื่อห้องและข้อมูลการเช็คชื่อ</p>
+ <div class="field"><label for="className">ชื่อห้อง / รุ่น</label><input id="className" placeholder="เช่น ม.6/1 รุ่น 2027"></div>
+ <div class="field"><label for="adminPin">รหัสแอดมิน (ใช้ล็อกหน้าจอเครื่องนี้แบบง่าย)</label><input id="adminPin" type="password" placeholder="ตั้งรหัส 4 ตัวขึ้นไป"></div>
+ <div class="row"><button id="saveSettings">บันทึกการตั้งค่า</button><button class="secondary" id="exportData">ส่งออกข้อมูลสำรอง</button><label class="secondary" style="padding:11px 14px;border-radius:12px;cursor:pointer">นำเข้าข้อมูล<input id="importData" type="file" accept="application/json" hidden></label></div>
+ <p style="margin-top:14px" class="notice">สำคัญ: เวอร์ชันนี้เก็บข้อมูลและรูปไว้ในเบราว์เซอร์ของอุปกรณ์แอดมินเครื่องนี้เท่านั้น ยังไม่ซิงก์ข้ามเครื่องหรือแชร์ให้เพื่อนดูออนไลน์ หากล้างข้อมูลเว็บไซต์/เปลี่ยนอุปกรณ์ ข้อมูลอาจหาย ควรส่งออกข้อมูลสำรองเป็นระยะ</p>
+ <div class="row" style="margin-top:14px"><button class="danger" id="clearAll">ลบข้อมูลเช็คชื่อทั้งหมด</button></div>
+ </div>
+</section>
+<div class="foot">34 FRIENDS · Made for the memories we keep.</div>
+</main>
+<script src="script.js"></script>
+</body></html>
